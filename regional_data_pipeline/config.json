@@ -1,0 +1,79 @@
+{
+    "tables": {
+        "B01001": {
+            "name": "Sex By Age",
+            "file_path": "csv/block group/B01001_Sex_By_Age_State_12_block_group_011_2023.csv",
+            "both_res": true
+        },
+        "B19001": {
+            "name": "Household Income in the Past 12 Months (in 2023 Inflation-Adjusted Dollars)",
+            "file_path": "csv/block group/B19001_Household_Income_in_the_Past_12_Months_(in_2023_Inflation-Adjusted_Dollars)_State_12_block_group_011_2023.csv",
+            "both_res": false
+        },
+        "B11016": {
+            "name": "Household Type by Household Size",
+            "file_path": "csv/block group/B11016_Household_Type_by_Household_Size_State_12_block_group_011_2023.csv",
+            "both_res": true
+        },
+        "B16002": {
+            "name": "Detailed Household Language by Household Limited English Speaking Status",
+            "file_path": "csv/tract/B16002_Detailed_Household_Language_by_Household_Limited_English_Speaking_Status_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B18101": {
+            "name": "Sex By Age By Disability Status",
+            "file_path": "csv/tract/B18101_Sex_By_Age_By_Disability_Status_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B18102": {
+            "name": "Sex By Age By Hearing Difficulty",
+            "file_path": "csv/tract/B18102_Sex_By_Age_By_Hearing_Difficulty_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B18103": {
+            "name": "Sex By Age By Vision Difficulty",
+            "file_path": "csv/tract/B18103_Sex_By_Age_By_Vision_Difficulty_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B18104": {
+            "name": "Sex By Age By Cognitive Difficulty",
+            "file_path": "csv/tract/B18104_Sex_By_Age_By_Cognitive_Difficulty_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B18105": {
+            "name": "Sex By Age By Ambulatory Difficulty",
+            "file_path": "csv/tract/B18105_Sex_By_Age_By_Ambulatory_Difficulty_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B18106": {
+            "name": "Sex By Age By Self-Care Difficulty",
+            "file_path": "csv/tract/B18106_Sex_By_Age_By_Self-Care_Difficulty_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B18107": {
+            "name": "Sex By Age By Independent Living Difficulty",
+            "file_path": "csv/tract/B18107_Sex_By_Age_By_Independent_Living_Difficulty_State_12_tract_011_2023.csv",
+            "both_res": false
+        },
+        "B08201": {
+            "name": "Household Size by Vehicles Available",
+            "file_path": "csv/tract/B08201_Household_Size_by_Vehicles_Available_State_12_tract_011_2023.csv",
+            "both_res": false
+        }
+    },
+    "state": 12,
+    "county": "011",
+    "resolutions": {
+        "block group": "BG",
+        "tract": "TRACT"
+    },
+    "year": 2023,
+    "survey_length": 5,
+    "shapefile_output_dir": "shapefiles",
+    "census_output_dir": "csv",
+    "save_tables": true,
+    "save_metadata": true,
+    "save_shapefiles": true,
+    "flood_raster_path": "tifs/",
+    "census_api_key_path": "api_key.json"
+}

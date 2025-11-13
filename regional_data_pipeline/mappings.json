@@ -1,0 +1,150 @@
+{
+    "age": {
+        "Under_5": [
+            "Under 5"
+        ],
+        "5_to_17": [
+            "5 to 9",
+            "10 to 14",
+            "15 to 17"
+        ],
+        "18_to_29": [
+            "18 and 19",
+            "20",
+            "21",
+            "22 to 24",
+            "25 to 29"
+        ],
+        "30_to_39": [
+            "30 to 34",
+            "35 to 39"
+        ],
+        "40_to_49": [
+            "40 to 44",
+            "45 to 49"
+        ],
+        "50_to_64": [
+            "50 to 54",
+            "55 to 59",
+            "60 and 61",
+            "62 to 64"
+        ],
+        "65_and_over": [
+            "65 and 66",
+            "67 to 69",
+            "70 to 74",
+            "75 to 79",
+            "80 to 84",
+            "85 years and over"
+        ]
+    },
+    "income": {
+        "0_to_12499": [
+            "$1 to $2,499",
+            "$2,500 to $4,999",
+            "$5,000 to $7,499",
+            "$7,500 to $9,999",
+            "$10,000 to $12,499"
+        ],
+        "12500_to_49999": [
+            "$12,500 to $14,999",
+            "$15,000 to $17,499",
+            "$17,500 to $19,999",
+            "$20,000 to $22,499",
+            "$22,500 to $24,999",
+            "$25,000 to $29,999",
+            "$30,000 to $34,999",
+            "$35,000 to $39,999",
+            "$40,000 to $44,999",
+            "$45,000 to $49,999"
+        ],
+        "50000_to_99999": [
+            "$50,000 to $54,999",
+            "$55,000 to $64,999",
+            "$65,000 to $74,999",
+            "$75,000 to $99,999"
+        ],
+        "100000_to_149999": [
+            "$100,000 to $124,999",
+            "$125,000 to $149,999"
+        ],
+        "150000_to_199999": [
+            "$150,000 to $199,999"
+        ],
+        "200000_or_more": [
+            "$200,000 or more"
+        ]
+    },
+    "language": {
+        "English": [
+            "English only",
+            "Limited English speaking household"
+        ],
+        "Spanish": [
+            "Spanish"
+        ],
+        "French_Haitian_or_Cajun": [
+            "French, Haitian, or Cajun"
+        ],
+        "German_or_other_West_Germanic_languages": [
+            "German or other West Germanic languages"
+        ],
+        "Russian_Polish_or_other_Slavic_languages": [
+            "Russian, Polish, or other Slavic languages"
+        ],
+        "Other_Indo-European_languages": [
+            "Other Indo-European languages"
+        ],
+        "Korean": [
+            "Korean"
+        ],
+        "Chinese": [
+            "Chinese (incl. Mandarin, Cantonese)"
+        ],
+        "Vietnamese": [
+            "Vietnamese"
+        ],
+        "Tagalog": [
+            "Tagalog (incl. Filipino)"
+        ],
+        "Other_Asian_and_Pacific_Island_languages": [
+            "Other Asian and Pacific Island languages"
+        ],
+        "Arabic": [
+            "Arabic"
+        ],
+        "Other": [
+            "Other and unspecified languages"
+        ]
+    },
+    "households": {
+        "Two_people": [
+            "2-person household"
+        ],
+        "Three_people": [
+            "3-person household"
+        ],
+        "Four_people": [
+            "4-person household"
+        ],
+        "Five_people": [
+            "5-person household"
+        ],
+        "Six_people": [
+            "6-person household"
+        ],
+        "Seven_or_more_people": [
+            "7-or-more person household"
+        ]
+    },
+    "vehicles": {
+        "Vehicle available": [
+            "Vehicle available"
+        ],
+        "No vehicle available": [
+            "Estimate Total: No vehicle available"
+        ]
+    },
+    "block_group_output_path": "csv/block_group_combined.csv",
+    "census_tract_output_path": "csv/census_tract_combined.csv"
+}
