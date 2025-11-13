@@ -1,7 +1,17 @@
+shapefiles/*
+*DS_Store
+*.shp
+*.tif
+Notes_for_Emma.md
+*.gdb
+*.csv
+figs_2023/*
+api_key.json
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
-*.py[codz]
-*$py.class
+
+
 
 # C extensions
 *.so
