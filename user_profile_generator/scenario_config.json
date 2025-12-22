@@ -1,0 +1,32 @@
+{
+    "forecast_data_path": "figs_2023/10m_max",
+    "basic_need_threshold": 0.33,
+    "function_form": "functional_form_values.json",
+    "user_types": "user_types.csv",
+    "population_grid_folder": "input_population_grid/synthetic_population_",
+    "population_column": "Total_Population_bg",
+    "population_columns": ["estimated_household_population", "estimated_individual_households"],
+    "estimated_individual_households_col": "estimated_individual_households",
+    "household_categories": {"estimated_individual_households": 1, "Household_Two_people":2,
+       "Household_Three_people":3, "Household_Four_people":4,
+       "Household_Five_people":5, "Household_Six_people":6,
+       "Household_Seven_or_more_people":7},
+    "age_adults":["Age_50_to_64", "Age_30_to_39", "Age_65_and_over", "Age_18_to_29",
+       "Age_40_to_49"],
+    "houseless_population_gdb": "houseless_population.gdb",
+    "nefarious_actors": 0,
+    "demographics_mappings_path": "dem_info_mappings.json",
+    "extra_attributes_household": {
+        "pets": {
+            "no_pet" : 0.6, 
+            "pet": 0.4
+        }
+    },
+    "extra_attributes_individual": {
+        "other_medical_need": {
+            "no_other_medical_need" : 0.9, 
+            "other_medical_need": 0.1
+        }
+    },
+    "llm_config_path": "llm_config.json"
+}

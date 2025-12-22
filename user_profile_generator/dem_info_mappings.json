@@ -1,0 +1,35 @@
+{
+    "age_categories": {
+        "type": "individual",
+        "col_list": ["Age_Under_5", "Age_5_to_17", "Age_18_to_29", "Age_30_to_39", "Age_40_to_49",
+        "Age_50_to_64", "Age_65_and_over"]
+    },
+    "income_categories": {
+        "type": "household",
+        "col_list": ["Income_12500_to_49999", "Income_50000_to_99999",
+        "Income_100000_to_149999", "Income_150000_to_199999",
+        "Income_200000_or_more"]
+    },
+    "language_categories": {
+        "type": "household",
+        "col_list": ["Language_English", "Language_Spanish",
+        "Language_French_Haitian_or_Cajun",
+        "Language_German_or_other_West_Germanic_languages",
+        "Language_Russian_Polish_or_other_Slavic_languages",
+        "Language_Other_Indo_European_languages", "Language_Korean",
+        "Language_Chinese", "Language_Vietnamese", "Language_Tagalog",
+        "Language_Other_Asian_and_Pacific_Island_languages", "Language_Arabic",
+        "Language_Other"]
+    },
+    "disability_categories": {
+        "type": "individual",
+        "col_list": ["No_Disability_Listed", "Disability_Hearing",
+        "Disability_Vision", "Disability_Cognitive", "Disability_Ambulatory",
+        "Disability_Self_Care", "Disability_Independent_Living"]
+    },
+    "transportation_categories": {
+        "type": "household",
+        "col_list": ["Transportation_No_vehicle_available",
+        "Transportation_Vehicle_available"]
+    }
+}
