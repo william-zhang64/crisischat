@@ -1,0 +1,7 @@
+{
+    "model_provider": "ollama",
+    "creator_profile_model": "ollama/llama3:latest",
+    "creator_base_url": "http://c-14-11-2.llgrid.ll.mit.edu:8080/",
+    "creator_profile_model": "ollama/llama3:latest",
+    "conversation_base_url": "http://c-14-14-1.llgrid.ll.mit.edu:8080/"
+}
