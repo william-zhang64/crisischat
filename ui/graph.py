@@ -180,53 +180,48 @@ def shelter_information(state: AgentState) -> Command[Literal["respond"]]:
 def shelter_request(state: AgentState) -> Command[Literal["shelter_intermediate", "retry"]]:
     """Process request for a shelter placement. Gather user info and when completed, route user info to the state estimation model"""
     extract_prompt = ChatPromptTemplate.from_messages([
-        ("system", """Extract all relevant information from the provided paragraph based on the schema below. 
-            First determine how many people are in the household. If it's not given, remain 'none'. 
-            Your output must strictly adhere to the schema. Extract **all unique values mentioned** for each field, even if multiple values are provided (e.g., include both '18' and '62' for age, but avoid duplicates). 
-            If a field cannot be extracted from the text, set its value to 'none'—do not guess. 
-            Differentiate between 'no' when the user specifically says they do not have something, and 'none' when the information is not provided. 
-            For example, if the user says 'I do not have any pets', set pets to 'no'. 
-            If the user does not mention pets at all, set pets to 'none'. 
-            The fields to extract are: number of people in household, age, disability, medical_need, transportation, and pets. 
-            For specific numbers, ranges, or categories, list all mentioned values and categorize them when applicable. Do not hallucinate.
-            Avoid extracting duplicate values for any field.If nothing is specified return 
-            {
-                'num_people_in_household': 'none',
-                'age': 'none',
-                'disability': 'none',
-                'medical_need': 'none',
-                'transportation': 'none',
-                'pets': 'none'
-         }"""),
+        ("system", """
+            Extract following information from the user's input. The information to extract includes:
+            - Number of people in the household. For example, 3 people in household would be Household_Three_people.
+            - Ages of household members. Catergorize into the appropriate group. 15 would be 'Age_5_to_17', 30 would be 'Age_30_to_39', etc.
+            - Any disabilities
+            - Any medical needs
+            - Transportation availability
+            - Pets
+            Do not invent ages, disabilities or other charactieristics.
+            Let the fields be empty if the information is not present in the user's input.
+            Differentiate between no and none.
+            If a field cannot be extracted from the text, set its value to 'none'—do not guess.
+            If the user says 'I do not have any pets', set pets to 'no'. 
+            """
+         ),
         ("human", "{input}")
     ])
     structured_llm = llm.with_structured_output(HouseholdInfo)
     extracted_info: HouseholdInfo = structured_llm.invoke(extract_prompt.format_messages(input=state["message_content"]))
+    logger.info(f"state: {state['message_content']}")
     logger.info(f"this is extracted info {extracted_info}")
     if "household_info" not in state:
         # Initialize the household_info in state using the extracted information
         state["household_info"] = HouseholdInfo.model_validate(extracted_info)
     else:
         fresh_info = HouseholdInfo.model_validate(extracted_info)
-        
+        logger.info(f"This is fresh info: {fresh_info}")
         for field in HouseholdInfo.model_fields:
             new_val = getattr(fresh_info, field)
             
             current_val = getattr(state["household_info"], field)
-            
+            logger.info(f"This is field: {field}, current val: {current_val}, new val: {new_val}")
             # Update the field in state if the new value is not None and the current value is None
-            if new_val is not None:
-                if isinstance(new_val, list) and current_val is not None:
-                    # If the field is a list, merge the lists while avoiding duplicates
-                    setattr(state["household_info"], field, list(set(current_val + new_val)))
-                elif current_val is None:
-                    # If the current value is None, directly set the new value
-                    setattr(state["household_info"], field, new_val)
-
+            if new_val is not None and current_val == []:
+                # If the current value is None, directly set the new value
+                setattr(state["household_info"], field, new_val)
+    logger.info(f"FIELDS: {list(HouseholdInfo.model_fields.keys())}")
     FIELDS = list(HouseholdInfo.model_fields.keys())
     if "retries" not in state:
         state["retries"] = {field: 0 for field in FIELDS}
-    if any(getattr(state["household_info"], field) is None for field in FIELDS):
+    logger.info(f"This is household info at shelter request: {state['household_info']}")
+    if any(getattr(state["household_info"], field) == [] for field in FIELDS):
          return Command(
             update=state,  
             goto="retry"
@@ -238,12 +233,14 @@ def shelter_request(state: AgentState) -> Command[Literal["shelter_intermediate"
 
 def retry(state: AgentState) -> Command[Literal["shelter_request"]]:
     """Figure out what user information is missing"""
+    logger.info("at retry node")
 
     validate_prompt = ChatPromptTemplate.from_messages([
     ("system",
         "Your task is to validate the extracted household info. "
         "The fields must be number of people in the household, their ages, if anyone has a disability, medical needs, whether or not they have transportation, and pets. "
         "If any field is missing or invalid, generate a user‑facing question that requests exactly the missing fields. "
+        "First, ask how many people are in the household if that info is missing."
         "Do not ask about fields already valid. "
         "Respond with the following:\n"
         "prompt: <your prompt here>\n"
@@ -270,7 +267,20 @@ def shelter_intermediate(state: AgentState) -> Command[Literal["respond"]]:
     """Model that returns where to route the user"""
     household_info_json = state["household_info"].model_dump() if state["household_info"] else {}
     household_info_json['user_location'] = state.get('user_location', 'Unknown')
-    print(f"This is household info in shelter assignment: {household_info_json}")
+    def simplify_json(input_json):
+        simplified_json = {}
+        
+        for key, value in input_json.items():
+            if isinstance(value, list) and all(isinstance(item, dict) for item in value):
+                # If the value is a list of dictionaries, extract all values from each dictionary
+                simplified_json[key] = [v for item in value for v in item.values()]
+            else:
+                # Otherwise, keep the value as is
+                simplified_json[key] = value
+        
+        return simplified_json
+    flattened_household_info = simplify_json(household_info_json)
+    logger.info(f"This is flattened household info in shelter assignment: {flattened_household_info}")
     # Return random shelter placement
     settings = json.load(open("settings.json"))["data"]
     shelters_path = settings["shelters_path"]
@@ -378,5 +388,4 @@ graph.add_edge("respond", END)
 memory = InMemorySaver()
 workflow = graph.compile(checkpointer=memory)
 
-return_graph(workflow, "graph_diagram.txt")
-
+# return_graph(workflow, "graph_diagram.txt")

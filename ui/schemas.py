@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import Literal, List
+from typing import Literal, List, Optional
 
 class RelevanceClassification(BaseModel):
     """Decide whether query is relevant to chatbot or not"""
@@ -31,7 +31,7 @@ class InputClassification(BaseModel):
     ]
 
 class Age(BaseModel):
-    age: Literal[
+    age: Optional[Literal[
         "Age_Under_5",
         "Age_5_to_17", 
         "Age_18_to_29", 
@@ -40,10 +40,10 @@ class Age(BaseModel):
         "Age_50_to_64", 
         "Age_65_and_over",
         'No age info'
-    ]
+    ]]= None
 
 class Disability(BaseModel):
-    disability: Literal[
+    disability: Optional[Literal[
        'Disability_Hearing',
        'Disability_Vision', 
        'Disability_Cognitive', 
@@ -51,41 +51,41 @@ class Disability(BaseModel):
        'Disability_Self_Care', 
        'Disability_Independent_Living',
        'No_disability'
-    ]
+    ]] = None
 
 class MedicalNeed(BaseModel):
-    medical_need: Literal[
+    medical_need: Optional[Literal[
         "medical_need",
         "no_medical_need"
-    ]
+    ]] = None
 
 class Transportation(BaseModel):
-    transportation: Literal[
+    transportation: Optional[Literal[
         "Transportation_No_vehicle_available",
         "Transportation_Vehicle_available"
-    ]
+    ]] = None
 
 class Pet(BaseModel):
-    pet: Literal[
+    pet: Optional[Literal[
         "no_pet",
         "has_pet"
-    ]
+    ]] = None
 
 class HouseholdInfo(BaseModel):
-    num_people_in_household: Literal[
+    num_people_in_household: Optional[Literal[
+        'Household_One_person',
         'Household_Two_people',
         'Household_Three_people', 
         'Household_Four_people',
         'Household_Five_people', 
         'Household_Six_people',
-        'Household_Seven_or_more_people'
-    ] | None = None  # Default to None
-    age: List[Age] | None = None  # Default to None
-    disability: List[Disability] | None = None  # Default to None
-    medical_need: List[MedicalNeed] | None = None  # Default to None
-    transportation: List[Transportation] | None = None  # Default to None
-    pets: List[Pet] | None = None  # Default to None
-
+        'Household_Seven_or_more_people',
+    ]] = None  
+    age: List[Age]
+    disability: List[Disability]
+    medical_need: List[MedicalNeed]
+    transportation: List[Transportation]
+    pets: List[Pet]
 
 class FieldRetryDict(BaseModel):
     num_people_in_household: bool
