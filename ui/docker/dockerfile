@@ -1,0 +1,33 @@
+# Use an official Miniconda image as the base
+FROM continuumio/miniconda3:latest
+
+# Avoid prompts from conda
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Set the working directory in the container
+WORKDIR /app
+
+# Install mamba (faster than conda)
+RUN conda install -n base -c conda-forge mamba && conda clean -afy
+
+# Copy the Conda environment file into the container
+COPY environment_ui.yml .
+
+# Create the Conda environment and activate it
+RUN mamba env create -f environment_ui.yml && conda clean -afy
+
+# Activate environment
+ENV CONDA_DEFAULT_ENV=crisischat_env
+ENV PATH=/opt/conda/envs/crisischat_env/bin:$PATH
+
+# Copy the application code into the container
+COPY . .
+
+# Ensure Python is accessible globally
+RUN ln -sf /usr/bin/python3 /usr/local/bin/python
+
+# Expose the port Gradio will run on
+EXPOSE 7860
+
+# Command to run the Gradio application
+CMD ["python", "app.py"]

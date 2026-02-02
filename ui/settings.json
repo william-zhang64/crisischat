@@ -1,0 +1,15 @@
+
+{
+    "model":{
+        "base_url": "http://ollama.g21inference.llan.ll.mit.edu",
+        "model_provider": "ollama", 
+        "model_name": "gpt-oss:120b",
+        "client_kwargs": {"verify": "/etc/ssl/certs/ca-certificates.crt"}
+    },
+    "data": {
+        "population_path": "data/map_layers/population.parquet",
+        "flood_path": "data/map_layers/flood.parquet",
+        "demand_category_path": "data/map_layers/demand_category.parquet",
+        "shelters_path": "data/map_layers/shelters.parquet"
+    }
+}
