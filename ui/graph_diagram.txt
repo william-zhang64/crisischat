@@ -1,0 +1,40 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	read_input(read_input)
+	classify_relevance(classify_relevance)
+	classify_request(classify_request)
+	human_review(human_review)
+	event_information(event_information)
+	shelter_information(shelter_information)
+	shelter_request(shelter_request)
+	retry(retry)
+	shelter_intermediate(shelter_intermediate)
+	respond(respond)
+	exit_not_relevant(exit_not_relevant)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> read_input;
+	classify_relevance -.-> classify_request;
+	classify_relevance -.-> exit_not_relevant;
+	classify_request -.-> event_information;
+	classify_request -.-> human_review;
+	classify_request -.-> respond;
+	classify_request -.-> shelter_information;
+	classify_request -.-> shelter_request;
+	event_information -.-> respond;
+	exit_not_relevant -.-> __end__;
+	human_review -.-> respond;
+	read_input -.-> classify_relevance;
+	respond -.-> __end__;
+	retry -.-> shelter_request;
+	shelter_information -.-> respond;
+	shelter_intermediate -.-> respond;
+	shelter_request -.-> retry;
+	shelter_request -.-> shelter_intermediate;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
