@@ -9,12 +9,13 @@ import pandas as pd
 from map.render import get_center_coordinates, get_base_map, update_map
 from generator import generate_user_location
 
-async def run_pipeline(message, chat_history, session_state, user_location, message_num):
+async def run_pipeline(message, chat_history, session_state, user_location, message_num, time_index):
     message_id = f"user_id_{message_num}"
     initial_state = {
         "message_content": message,
         "user_location": user_location,
         "message_id": message_id,
+        "time_index": time_index,
         "messages": []
     }
 
@@ -70,11 +71,11 @@ def toggle_dropdown(selected_checkboxes):
     else:
         return gr.update(interactive=False) 
 
-def enable_slider(selected_checkboxes):
-    if "Flood" in selected_checkboxes or "Demand" in selected_checkboxes:  
-        return gr.update(interactive=True) 
-    else:
-        return gr.update(interactive=False)
+# def enable_slider(selected_checkboxes):
+#     if "Flood" in selected_checkboxes or "Demand" in selected_checkboxes:  
+#         return gr.update(interactive=True) 
+#     else:
+#         return gr.update(interactive=False)
 
 setup_logging("logs/app.log")
 logger = logging.getLogger(__name__)
@@ -97,6 +98,7 @@ with gr.Blocks(title="CrisisChat") as demo:
     logger.info(f"This is the user location: {user_location}")
     shelter_placement_state = gr.State(value=None)
     message_num_state = gr.State(value=0)
+    time_index_state = gr.State(value=0)
     raw_msg_state = gr.State(value="")
     session_state = gr.State(value={"thread_id": user_id, "interrupted": False})
 
@@ -120,7 +122,7 @@ with gr.Blocks(title="CrisisChat") as demo:
                 queue=False
             ).then(
                 run_pipeline,
-                inputs=[raw_msg_state, chatbot, session_state, user_location_state, message_num_state],
+                inputs=[raw_msg_state, chatbot, session_state, user_location_state, message_num_state, time_index_state],
                 outputs=[chatbot, shelter_placement_state, message_num_state],
                 queue=True
             )
@@ -172,8 +174,11 @@ with gr.Blocks(title="CrisisChat") as demo:
                 value=1,
                 visible=True,
                 label="Time",
-                interactive=False
+                interactive=True
             )
+            def set_time_index_state(time_index):
+                return time_index
+            slider.release(fn=set_time_index_state, inputs=slider, outputs=time_index_state)
 
             with gr.Row():
                 map_plot = gr.Plot(show_label=False)
@@ -209,7 +214,7 @@ with gr.Blocks(title="CrisisChat") as demo:
 
             # Synchronize checkbox and slider changes
             checkboxes.change(fn=update_ui, inputs=common_inputs, outputs=common_outputs)
-            checkboxes.change(enable_slider, inputs=checkboxes, outputs=slider)
+            # checkboxes.change(enable_slider, inputs=checkboxes, outputs=slider)
 
             # Use a loop for repetitive dropdown.input calls
             for dropdown in dropdowns:

@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Literal, List, Optional
 
 class RelevanceClassification(BaseModel):
@@ -72,15 +72,12 @@ class Pet(BaseModel):
     ]] = None
 
 class HouseholdInfo(BaseModel):
-    num_people_in_household: Optional[Literal[
-        'Household_One_person',
-        'Household_Two_people',
-        'Household_Three_people', 
-        'Household_Four_people',
-        'Household_Five_people', 
-        'Household_Six_people',
-        'Household_Seven_or_more_people',
-    ]] = None  
+    num_people_in_household: Optional[int] = Field(
+        default=None,
+        ge=1,
+        description="Number of people in the household"
+    )
+
     age: List[Age]
     disability: List[Disability]
     medical_need: List[MedicalNeed]
