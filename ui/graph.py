@@ -385,7 +385,7 @@ def shelter_intermediate(state: AgentState) -> Command[Literal["respond"]]:
         return simplified
 
     assignment_params = simplify_json(household_info_json)
-    assignment_params["time_index"] = state.get("time_index", 1)
+    assignment_params["time"] = state.get("time_index", 1)
 
     logger.info(f"Assignment params: {assignment_params}")
 
