@@ -392,10 +392,9 @@ def shelter_intermediate(state: AgentState) -> Command[Literal["respond"]]:
     settings = json.load(open("settings.json"))["data"]
     shelters_gdf = gpd.read_parquet(settings["shelters_path"])
     
-    # OPT, currently not being overwritten due to model size
-    # shelter  = shelter_assignment(**assignment_params)
-
-    shelter = random.choice(shelters_gdf.Name)
+  
+    shelter  = shelter_assignment(assignment_params)
+    print(shelter)
     lat = shelters_gdf[shelters_gdf["Name"] == shelter]["latitude"]
     lon = shelters_gdf[shelters_gdf["Name"] == shelter]["longitude"]
 
